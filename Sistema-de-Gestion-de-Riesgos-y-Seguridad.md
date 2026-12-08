@@ -54,6 +54,21 @@ Las medidas de seguridad implementadas protegen directamente los requerimientos 
 
 *(Nota complementaria: Para la validación estricta y blindaje contra la escalada de privilegios en los serializers de usuarios, consultar el informe específico de [Prevención de Escalada de Privilegios y Blindaje de Serializers de Usuarios](https://docs.google.com/document/d/1JX-QbNFHlXS3Ru_AYajgagr94iS68Xlg_lRLdXmDo08/edit?tab=t.4pf8k8gk1m4r)).*
 
+<html>
+<body>
+<!--StartFragment--><div dir="auto" style="font-family: &quot;Google Sans&quot;, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-size: 11pt; color: rgb(31, 31, 31); line-height: 1.5;"><h4 style="font-size: 12pt; font-weight: bold; line-height: 1.4; color: rgb(31, 31, 31); font-family: &quot;Google Sans&quot;, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; margin-block: 10px 4px;"><b>Actualización de Controles Técnicos Implementados (Cierre de Auditoría)</b></h4>
+
+Control / Archivo | Vulnerabilidad / Riesgo Mitigado | Implementación Técnica Verificada
+-- | -- | --
+Almacenamiento Cifrado de Tokens (SessionManager.java) | Exposición de JWT en texto plano dentro de preferencias locales. | Reemplazo de SharedPreferences estándar por EncryptedSharedPreferences utilizando MasterKey (AES256_GCM), cifrado de claves (AES256_SIV) y de valores (AES256_GCM), con borrado explícito mediante .commit() en cerrarSesion()[20].
+Política Global de Permisos (settings.py y flora/views.py) | Acceso anónimo a listados sensibles y puerta trasera en MisEspeciesListar por parámetro usuario_id[32][36]. | Directiva global IsAuthenticated en REST_FRAMEWORK[37]; eliminación de authentication_classes = [] y permission_classes = [] en MisEspeciesListar, filtrando estrictamente por request.user[32]; y eliminación de la vista residual en texto plano LoginView[32].
+Control de Modo Debug y Secretos (floraCbapp/settings.py) | Exposición de trazas internas (DEBUG = True) y SECRET_KEY en el repositorio. | Carga obligatoria de SECRET_KEY desde .env mediante os.getenv() (con ImproperlyConfigured si falta) y DEBUG = os.getenv('DEBUG', 'False') == 'True'[38].
+Seguridad de Tráfico de Red (network_security_config.xml) | Tráfico HTTP en texto plano habilitado en compilaciones de producción. | Separación por variantes: app/src/debug/res/xml/network_security_config.xml habilita HTTP solo en compilaciones de desarrollo, mientras app/src/main/res/xml/network_security_config.xml establece `
+
+</div><!--EndFragment-->
+</body>
+</html>
+
 ---
 
 ## 5. Autorización según Perfiles y Permisos

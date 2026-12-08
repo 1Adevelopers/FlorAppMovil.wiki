@@ -2,8 +2,8 @@
 
 | Documentos | Descripción |
 |------------|-------------------------------------------------------------|
-| [Plan de Pruebas](https://docs.google.com/document/d/1CpTFX1ShPrByQmJ5WfOoPoXpiX85eRLBTZM5mMKqPbs/edit?usp=sharing) | Documento marco que define la estrategia de QA, alcance, criterios de aceptación, herramientas y entornos de prueba. |
-| [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1QFcWaQ9GHkIbHVMBObtZgB1HdLWV78gz/edit?usp=sharing&ouid=101996099339104488006&rtpof=true&sd=true) | Matriz detallada de casos de prueba con pasos de ejecución, datos de entrada, resultados esperados y estados. |
+| [Plan de Pruebas](https://docs.google.com/document/d/1dIExWh_I8524SlqVYxXxLcCzYf_Z3jH6GlzanWpuLw0/edit?usp=sharing) | Documento marco que define la estrategia de QA, alcance, criterios de aceptación, herramientas y entornos de prueba. |
+| [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/149s7t0FSNicdBmSMZw66QXke1f7svicE/edit?usp=sharing&ouid=102995282210908779473&rtpof=true&sd=true) | Matriz detallada de casos de prueba con pasos de ejecución, datos de entrada, resultados esperados y estados. |
 | [Reporte de Bugs](https://github.com/1Adevelopers/FlorAppMovil/milestone/4) | Registro y seguimiento de incidencias, errores visuales y fallos detectados, gestionados en el tablero Kanban. |
 | [Accesibilidad](https://github.com/1Adevelopers/FlorAppMovil/wiki/Accesibilidad) | Auditoría de usabilidad y estándares WCAG 2.2 AA (contraste, TalkBack, ScrollView y touch targets de 48dp). |
 | [Pruebas Unitarias de ViewModel y Validador](https://drive.google.com/drive/folders/1Vm_M_vNkEumfKqujJDLM1DuDjRJcf2we) | Evidencias y reporte HTML ejecutable (ZIP) de los tests locales sobre `ContactoViewModel` y `ContactoValidador`. |
